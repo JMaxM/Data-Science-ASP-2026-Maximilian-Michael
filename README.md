@@ -92,13 +92,6 @@ This generates three figures in `output/figures/`:
 | `260312_bar_state_change.pdf/png` | Bar chart: absolute NTL change by state, ranked |
 | `260312_khartoum_zoom.pdf/png` | Triptych: pre / post / difference at pixel level for Khartoum |
 
-### 4. Sync figures to paper and push to Overleaf
-
-```bash
-make sync-paper      # copies PDFs from output/figures/ to paper/figures/
-make push-overleaf   # pushes paper/ to Overleaf via git
-```
-
 ---
 
 ## Data Sources
@@ -112,12 +105,7 @@ make push-overleaf   # pushes paper/ to Overleaf via git
 
 ## Paper
 
-The paper is written in LaTeX and hosted on Overleaf. The `paper/` directory is a git subtree linked to the Overleaf project. To pull edits made directly in Overleaf:
-
-```bash
-git fetch overleaf master
-git show overleaf/master:main.tex > paper/main.tex
-```
+The paper is in `paper/main.tex` (LaTeX). The compiled PDF is included in the repository root. To recompile, open `paper/main.tex` in any LaTeX editor (e.g. Overleaf, TeXstudio) and build with pdflatex.
 
 ---
 
