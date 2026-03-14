@@ -1,0 +1,18 @@
+# Generated outputs — not committed
+output/figures/*
+output/tables/*
+temp/*
+
+# Keep directory structure
+!output/figures/.gitkeep
+!output/tables/.gitkeep
+!temp/.gitkeep
+
+# R artifacts
+.Rhistory
+.RData
+.Rproj.user/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,27 @@
+# .gitconfig — Git configuration template
+# Copy to ~/.gitconfig and fill in your name and email.
+# Or run: bash setup/setup-common.sh (it prompts you and writes this automatically)
+
+[user]
+	name  = Your Name
+	email = your.email@example.com
+
+[init]
+	defaultBranch = main
+
+[core]
+	autocrlf     = input
+	excludesfile = ~/.gitignore_global
+	editor       = code --wait
+
+[pull]
+	rebase = false
+
+[alias]
+	st   = status -s
+	lg   = log --oneline --graph --decorate --all
+	undo = reset HEAD~1 --mixed
+	push-new = "!git push --set-upstream origin $(git rev-parse --abbrev-ref HEAD)"
+
+[color]
+	ui = auto

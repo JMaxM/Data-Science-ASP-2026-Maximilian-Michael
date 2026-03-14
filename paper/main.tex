@@ -1,0 +1,304 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames*,x11names*}{xcolor}
+%
+\documentclass[]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{ifxetex,ifluatex}
+\ifnum 0\ifxetex 1\fi\ifluatex 1\fi=0 % if pdftex
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp}
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{%
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath}
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{%
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{%
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{%
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{}
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\hypersetup{
+  pdftitle={Lights Out in Khartoum: Satellite Evidence of the Economic
+            Impact of Sudan's 2023 Civil War},
+  pdfauthor={Maximilian Michael},
+  colorlinks=true,
+  linkcolor=Maroon,
+  filecolor=Maroon,
+  citecolor=Blue,
+  urlcolor=blue,
+  pdfcreator={LaTeX via pandoc}}
+\urlstyle{same}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\setlength{\emergencystretch}{3em}
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen}
+\ifluatex
+  \usepackage{selnolig}
+\fi
+\usepackage[]{natbib}
+\bibliographystyle{apalike}
+
+\title{\textbf{Lights Out in Khartoum:}\\
+\large Satellite Evidence of the Economic Impact of Sudan's 2023 Civil War}
+\usepackage{etoolbox}
+\makeatletter
+\providecommand{\subtitle}[1]{%
+  \apptocmd{\@title}{\par {\large #1 \par}}{}{}
+}
+\makeatother
+\author{Maximilian Michael}
+\date{\today}
+
+% ──────────────────────────────────────────────────────────────────────────────
+\begin{document}
+\maketitle
+
+% ── 1. Introduction ───────────────────────────────────────────────────────────
+\hypertarget{introduction}{}
+\section{Introduction}\label{introduction}
+
+On 15 April 2023, clashes erupted in Khartoum between the Sudanese Armed
+Forces (SAF) and the Rapid Support Forces (RSF), a paramilitary force
+that had grown out of the Janjaweed militias responsible for the Darfur
+atrocities of the early 2000s. The initial fighting was concentrated in
+the capital but rapidly spread to North Darfur, where the RSF had strong
+territorial presence around El Fasher. Within months, the conflict had
+displaced more than 7 million people internally and forced a further
+1.5 million to flee to neighbouring countries \citep{unhcr2023} making it one of the largest humanitarian crises in the world.
+
+Measuring the economic costs of an active conflict zone in real time is
+difficult, as ground-based surveys become impossible to conduct and
+administrative records are unavailable. Because radiance measured from space is unaffected by
+conflict on the ground and available at near-real-time cadence, satellite imagery offers a
+practical alternative. Nighttime light (NTL) emissions capture the glow of factories, markets, street lights, and households. As an extensive literature has established,
+NTL radiance correlates tightly with GDP and economic activity
+\citep{henderson2012measuring, chen2011using}.
+
+This paper applies NTL data to map and quantify the economic shock from
+Sudan's civil war. I compare pre-war (January--March 2023) to post-war
+(June--August 2023) monthly composites for each of Sudan's 18 states.
+The analysis proceeds in three steps, each using a different visualisation
+to reveal a different aspect of the shock: a state-level percentage-change
+map to show the geographic footprint; a ranked bar chart of absolute
+radiance changes to show where the damage is economically significant;
+and a pixel-level zoom into Khartoum state to identify the specific areas
+that went dark.
+
+% ── 2. Data and Methods ───────────────────────────────────────────────────────
+\hypertarget{data-and-methods}{}
+\section{Data and Methods}\label{data-and-methods}
+
+The core data source is NASA's Black Marble nighttime light
+product,\footnote{Formally the VNP46A3 monthly composite, part of the
+Black Marble suite produced from the VIIRS Day/Night Band aboard the
+Suomi-NPP satellite \citep{nasa_blackmarble}.} which provides monthly
+satellite images of the Earth at night at roughly 500-metre resolution.
+The sensor records how much artificial light is emitted upward from each
+location, capturing the combined glow of street lights, factories,
+markets, and homes. Brighter pixels correspond to more economic activity;
+darker pixels indicate less. Compared to surveys or administrative data,
+satellite imagery has two key advantages for conflict research: it is
+collected continuously and automatically regardless of conditions on the
+ground, and it covers the entire country at uniform resolution, making
+it possible to compare conflict-affected and unaffected areas on equal
+terms.
+
+The Black Marble product applies a sophisticated set of corrections before
+delivering the final radiance values. These include removing the effect
+of moonlight (which varies across the lunar cycle), filtering clouds and
+atmospheric particles that scatter or absorb light, and correcting for
+the satellite's angle of observation. The result is a consistent monthly
+estimate of artificial light emission that can be compared across time
+without confounding from natural lighting variation.
+
+\textbf{Period selection.} The conflict began on 15 April 2023.
+I define the pre-war period as January--March 2023: three months of
+normal peacetime activity immediately before the outbreak, free from
+any anticipatory disruption. The post-war period is June--August 2023:
+the first three months after the initial military lines had roughly
+stabilised, capturing the near-term economic impact of the conflict. I
+exclude April and May because the fighting was still spreading rapidly
+during those months, with front lines shifting week by week across
+Khartoum and then into Darfur. Including these transition months would
+blur the before-and-after comparison.
+
+\textbf{Compositing.} For each period I stack the three monthly images
+and take the pixel-wise median, producing a single representative image.
+The median is more robust than the mean for satellite radiance data, as
+a single month of unusually heavy cloud cover or sensor artefacts can
+produce an outlier observation, and the median discards this without
+distorting the estimate. This is obviously not significantly relevant here considering the 3 month period, but it is in line with the state of the art best practice. Using three months per period also reduces noise from short-lived events such as fires or temporary power outages that affect a single month.
+
+\textbf{Outcome measures.} From the two composite images I compute two
+measures for each of Sudan's 18 states (boundaries from GADM \citep{gadm}).
+The \textit{percentage change} in average pixel brightness reveals the
+relative decline across states (useful for mapping the geographic
+footprint of the shock). The \textit{absolute change} in brightness
+tells us where the largest raw losses occurred, which is essential for
+understanding economic significance, since a large percentage drop in
+a near-dark desert state is economically trivial compared to a modest
+percentage drop in Khartoum's dense urban core. For the within-Khartoum
+analysis I work at the pixel level rather than state averages, which
+allows us to identify which specific districts and infrastructure nodes
+lost light.
+
+% ── 3. Results ────────────────────────────────────────────────────────────────
+\hypertarget{results}{}
+\section{Results}\label{results}
+
+\hypertarget{state-level}{}
+\subsection{State-Level Analysis}
+
+Figure~\ref{fig:ntl_map} maps the percentage change in mean nighttime
+radiance across Sudan's 18 states. The overall picture suggests a broad
+shock: Khartoum shows the deepest decline, followed by North Darfur and
+Al Jazirah (the Gezira irrigation scheme). Several states in the north
+and east --- Northern, Red Sea, River Nile --- show near-zero or slightly
+positive changes. However, these are Sudan's most sparsely lit states, with
+radiance levels so low that small fluctuations produce large percentage
+swings.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth, height=0.46\textheight, keepaspectratio]{figures/260312_map_pct_change.pdf}
+  \caption{Percentage change in mean monthly NTL radiance by Sudanese
+           state, comparing pre-war (Jan--Mar 2023) to post-war
+           (Jun--Aug 2023) median composites. Red = NTL declined;
+           blue = NTL stable or increased. Source: NASA Black Marble
+           VNP46A3. Boundaries: GADM.}
+  \label{fig:ntl_map}
+\end{figure}
+
+Percentage changes, however, can be misleading when baselines vary
+enormously. Sudan's nighttime light is highly concentrated: Khartoum,
+home to roughly 8 million people and the country's entire formal economy such as banks, ministries, factories, airports and international hotels, emits orders of magnitude more light than any other state. Figure~\ref{fig:bar} ranks states by absolute radiance loss, which tells a
+different story. Khartoum's loss dwarfs every other state combined. The war's economic impact, measured in lost light, is almost entirely a
+Khartoum event. North Darfur registers the second-largest decline,
+reflecting persistent fighting around El Fasher. Al Jazirah shows a
+smaller but notable loss: the Gezira irrigation scheme depends on fuel,
+fertiliser, and market access routed through Khartoum, and with the
+capital disrupted its supply chains were impaired even before RSF forces
+moved into the state in late 2023. All other states show changes close
+to zero in absolute terms.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth, height=0.46\textheight, keepaspectratio]{figures/260312_bar_state_change.pdf}
+  \caption{Absolute change in mean NTL radiance (nW/cm$^2$/sr) by
+           Sudanese state, ranked from largest decline to largest gain.
+           Blue = Khartoum. While percentage change
+           (Figure~\ref{fig:ntl_map}) overstates damage in low-baseline
+           desert states, absolute change reveals that the economic shock
+           is overwhelmingly concentrated in the capital.
+           Source: NASA Black Marble VNP46A3.}
+  \label{fig:bar}
+\end{figure}
+
+\hypertarget{khartoum-zoom}{}
+\subsection{Inside Khartoum}
+
+Figure~\ref{fig:khartoum} presents a pixel-level triptych of Khartoum
+state: the pre-war composite (left), the post-war composite (centre),
+and the pixel-wise difference (right). Khartoum metropolitan area
+comprises three distinct cities separated by the confluence of the Blue
+and White Niles: \textbf{Khartoum proper} on the southern bank (the
+seat of government, ministries, the Republican Palace, the central
+business district, and Khartoum International Airport);
+\textbf{Khartoum North} (Bahri) on the northern bank (the industrial
+zone, river port facilities, fuel depots, and large factories); and
+\textbf{Omdurman} to the west (the most populous of the three cities,
+dominated by residential districts, traditional markets, and informal
+commerce).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\textwidth, height=0.32\textheight, keepaspectratio]{figures/260312_khartoum_zoom.pdf}
+  \caption{Pixel-level nighttime light composites for Khartoum state:
+           pre-war (Jan--Mar 2023, left), post-war (Jun--Aug 2023, centre),
+           and the difference (right). Red pixels in the difference panel
+           indicate radiance loss. Source: NASA Black Marble VNP46A3,
+           500m resolution.}
+  \label{fig:khartoum}
+\end{figure}
+
+The pre-war composite shows the characteristic three-node structure of
+the Khartoum metropolitan area, with the brightest pixels concentrated
+along the Nile banks where commercial and industrial activity is densest.
+The post-war composite reveals a dramatic dimming of Khartoum proper:
+the central districts along the Nile's southern bank, where the initial
+RSF assault on April 15 was concentrated near the SAF headquarters and
+the Presidential Palace, show the most pronounced losses. Khartoum
+International Airport, which is visible as a large illuminated area in the
+pre-war image, went dark as it was closed to commercial traffic from
+day one of the conflict and subsequently damaged by fighting.
+
+Khartoum North's industrial corridor also shows substantial losses in
+the difference panel. The area was subject to heavy fighting and
+widespread looting of factories and warehouses; satellite evidence of
+industrial shutdown is consistent with ground reports of manufacturing
+collapse in the first months of the war. Omdurman, though physically
+separated from the main combat by the Nile, experienced disruption to
+its electricity supply: power generation and distribution infrastructure
+serving the wider metropolitan area was damaged by fighting and
+deliberate targeting of utilities, causing rolling blackouts across
+areas not directly in the conflict zone. The result is a difference
+panel where red covers nearly the entire metropolitan footprint, with
+pockets of relatively stable activity visible only in the outermost
+suburban fringe.
+
+% ── 4. Conclusion ─────────────────────────────────────────────────────────────
+\hypertarget{conclusion}{}
+\section{Conclusion}\label{conclusion}
+
+This paper uses NASA nighttime light satellite data to document the
+economic impact of Sudan's April 2023 civil war. Across Sudan's 18 states,
+the war's NTL footprint is overwhelmingly concentrated in Khartoum: in
+absolute radiance terms, the capital's loss dwarfs every other state
+combined. Within Khartoum, the darkening is deepest in the central
+government and commercial districts, the international airport, and the
+industrial north of the city, precisely the areas where direct
+combat, looting, and infrastructure damage were most severe. The
+pixel-level evidence provides a high-resolution record of urban economic
+collapse that is consistent with, and in some respects more granular
+than, available ground-truth reporting.
+
+Future work could extend the time series beyond August 2023 to trace
+whether any recovery occurred in subsequent months, and could combine
+NTL with daytime imagery or agricultural satellite data to capture the
+war's effects on Sudan's rural economy.
+
+% ── References ────────────────────────────────────────────────────────────────
+\bibliography{references}
+
+\end{document}

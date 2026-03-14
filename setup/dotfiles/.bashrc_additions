@@ -1,0 +1,49 @@
+# .bashrc_additions — shell aliases and PATH additions
+# Append to ~/.bashrc:
+#   cat setup/dotfiles/.bashrc_additions >> ~/.bashrc
+# Then reload: source ~/.bashrc
+
+# -------------------------------------------------------
+# Navigation shortcuts
+# -------------------------------------------------------
+alias ll='ls -lahF --color=auto'
+alias la='ls -A'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# -------------------------------------------------------
+# Git shortcuts
+# -------------------------------------------------------
+alias gs='git status -s'
+alias gl='git log --oneline --graph --decorate --all'
+alias gp='git push'
+alias gpl='git pull'
+alias gc='git commit'
+alias ga='git add'
+alias gco='git checkout'
+
+# -------------------------------------------------------
+# R shortcuts
+# -------------------------------------------------------
+alias R='R --no-save --no-restore'    # don't prompt to save workspace
+alias rscript='Rscript --no-save --no-restore'
+
+# -------------------------------------------------------
+# Make shortcuts
+# -------------------------------------------------------
+alias m='make'
+alias mc='make clean'
+alias mh='make help'
+
+# -------------------------------------------------------
+# Safety aliases
+# -------------------------------------------------------
+alias rm='rm -i'       # prompt before deleting
+alias cp='cp -i'
+alias mv='mv -i'
+
+# -------------------------------------------------------
+# PATH additions (uncomment as needed)
+# -------------------------------------------------------
+# export PATH="$HOME/.local/bin:$PATH"        # user-installed binaries
+# export PATH="/usr/local/bin/quarto:$PATH"   # Quarto (if installed manually)
